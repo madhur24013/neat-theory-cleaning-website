@@ -27,12 +27,17 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Extract website package
+      - name: Reassemble and extract website package
         run: |
+          set -euo pipefail
+          cat site-package.zip.b64.part* > /tmp/neat-theory-site.zip.b64
+          base64 --decode /tmp/neat-theory-site.zip.b64 > /tmp/neat-theory-site.zip
           mkdir -p _site
-          base64 --decode site-package.zip.b64 > /tmp/neat-theory-site.zip
           unzip -q /tmp/neat-theory-site.zip -d _site
+          test -s _site/index.html
           touch _site/.nojekyll
+          echo "Extracted website files:"
+          find _site -maxdepth 2 -type f -print
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
