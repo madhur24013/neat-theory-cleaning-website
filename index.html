@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#111411">
+  <title>NEAT THEORY — Loading concept</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#111411;color:#f4f3ed;font-family:Arial,sans-serif}
+    body{display:grid;place-items:center;min-height:100vh}.loader{text-align:center;padding:32px;max-width:520px}
+    .mark{font-size:12px;font-weight:800;letter-spacing:.24em;color:#d7ff36}.spinner{width:44px;height:44px;border:2px solid #42473b;border-top-color:#d7ff36;border-radius:50%;margin:28px auto;animation:spin .8s linear infinite}
+    h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.06em;margin:0 0 12px}.sub{color:#9da095;font-size:13px;line-height:1.6}
+    @keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+  </style>
+</head>
+<body>
+  <main class="loader" role="status" aria-live="polite">
+    <div class="mark">NEAT THEORY</div>
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>Preparing a fresh take on clean.</h1>
+    <p class="sub" id="status">Loading the website experience…</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script>
+    (async function () {
+      const status = document.getElementById("status");
+      const parts = [
+        "site-package.zip.b64.part00", "site-package.zip.b64.part01",
+        "site-package.zip.b64.part02a", "site-package.zip.b64.part02b",
+        "site-package.zip.b64.part03a", "site-package.zip.b64.part03b",
+        "site-package.zip.b64.part04a", "site-package.zip.b64.part04b",
+        "site-package.zip.b64.part05a", "site-package.zip.b64.part05b"
+      ];
+      try {
+        if (!window.JSZip) throw new Error("The archive reader could not load.");
+        const chunks = await Promise.all(parts.map(async (path) => {
+          const response = await fetch("./" + path, { cache: "no-store" });
+          if (!response.ok) throw new Error("Could not load " + path);
+          return response.text();
+        }));
+        const encoded = chunks.join("").replace(/\s+/g, "");
+        const binary = atob(encoded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const archive = await JSZip.loadAsync(bytes);
+        const page = archive.file("standalone-preview.html");
+        if (!page) throw new Error("The website preview was not found in the package.");
+        const html = await page.async("string");
+        document.open();
+        document.write(html);
+        document.close();
+      } catch (error) {
+        status.textContent = "The preview could not load. Refresh the page or try again with a stable internet connection. " + error.message;
+      }
+    })();
+  </script>
+</body>
+</html>
