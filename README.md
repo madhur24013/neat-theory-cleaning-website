@@ -2,11 +2,11 @@
 
 A premium, motion-led cleaning-service website concept with a cinematic video hero, interactive reset menu, filterable gallery, selectable routine builder, responsive navigation, scroll reveals and FAQ interactions.
 
-## Project files
+## Source package
 
-The complete source package is stored in `site-package.zip.b64` as a Base64-encoded ZIP so GitHub can store the exact binary archive through the connected repository interface. The deployment workflow decodes and extracts it before publishing the static site.
+The complete website ZIP is stored in this repository as ordered Base64 text segments named `site-package.zip.b64.part*`. The GitHub Actions workflow concatenates the segments, decodes the ZIP, extracts the website, and publishes its files to GitHub Pages.
 
-The archive contains:
+The ZIP contains:
 - `index.html`
 - `styles.css`
 - `script.js`
@@ -14,14 +14,15 @@ The archive contains:
 - `README.txt`
 - `assets/README.txt`
 
-## Preview and deployment
+## Deployment
 
-GitHub Actions deploys the extracted website to GitHub Pages whenever changes are pushed to `main` or the workflow is manually run.
+The `Deploy NEAT THEORY to GitHub Pages` workflow runs on every push to `main` and can also be started manually from the Actions tab.
 
-Live URL: https://madhur24013.github.io/neat-theory-cleaning-website/
+- Repository: https://github.com/madhur24013/neat-theory-cleaning-website
+- Live website: https://madhur24013.github.io/neat-theory-cleaning-website/
 
 ## Demo status and dependencies
 
-NEAT THEORY is a fictional design concept. Photos and the hero video are illustrative external stock media, and Google Fonts, Pexels video and Unsplash imagery require an internet connection. Sample testimonials are placeholders. The enquiry form is a front-end demo and does not transmit submissions. Replace demo content and connect a real enquiry service before using this as a business's production website.
+NEAT THEORY is a fictional design concept. Photos and the hero video are illustrative external stock media. Google Fonts, Pexels video and Unsplash imagery require an internet connection. Sample testimonials are placeholders. The enquiry form is a front-end demo and does not transmit submissions. Replace demo content and connect a real enquiry service before using this as a business's production website.
 
-The source HTML currently includes `noindex,nofollow`, appropriate for a private concept demo. Remove this directive only after approval for public search indexing.
+The source HTML includes `noindex,nofollow`, appropriate for a concept demo. Remove this directive only after the site is approved for public search indexing.
